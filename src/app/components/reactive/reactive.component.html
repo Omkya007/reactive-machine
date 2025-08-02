@@ -1,0 +1,239 @@
+
+
+<div class="container-fluid mt-4">
+    <h2 class="fw-bold">Reactive-form</h2>
+    <div class="row">
+      <div class="col-md-8">
+          <form [formGroup]="signUp" (ngSubmit)="onSign()">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" formControlName="username">
+                <strong *ngIf="f['username'].touched && f['username']?.hasError('required') " class="text-danger">
+                    username is required field
+                </strong>
+                  <strong *ngIf="f['username'].dirty && f['username']?.hasError('pattern') " class="text-danger">
+                    username is invalid
+                </strong>
+                 <strong *ngIf="f['username'].dirty && f['username']?.hasError('minlength') " class="text-danger">
+                    username should be alteast {{f['username'].errors?.['minlength'].requiredLength}} and the actual length is {{f['username'].errors?.['minlength'].actualLength}}
+                </strong>
+                 <strong *ngIf="f['username'].dirty && f['username']?.hasError('maxlength') " class="text-danger">
+                    username should be altlast {{f['username'].errors?.['maxlength'].requiredLength}} and the actual length is {{f['username'].errors?.['maxlength'].actualLength}}
+                </strong>
+                 <strong *ngIf="f['username'].dirty && f['username']?.hasError('space') " class="text-danger">
+                   {{f['username'].errors?.['space']}}
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" formControlName="email" class="form-control">
+                 <strong *ngIf="f['email'].touched && f['email']?.hasError('required') " class="text-danger">
+                  email is required field
+                </strong>
+                <strong *ngIf="f['email'].dirty && f['email']?.hasError('pattern') " class="text-danger">
+                    email is invalid
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="empId">Emp Id</label>
+                <input type="text" formControlName="empId" id="empId" class="form-control">
+                <strong *ngIf="f['empId'].touched && f['empId']?.hasError('required') " class="text-danger">
+                  Emp is required field
+                </strong>
+                <strong *ngIf="f['empId'].dirty && f['empId']?.hasError('invalidId') " class="text-danger">
+                    {{f['empId'].errors?.['invalidId']}}
+                </strong>
+            </div>
+            <div class="form-group">
+                <h4>Gender</h4>
+                <label for="gender" *ngFor="let gender of gendersArr">
+                    <input type="radio" [value]="gender"  formControlName="gender" id="gender" class="mr-2  ">{{gender}}
+                </label>
+            </div>
+            <h4>
+                Skills
+            </h4>
+            <div class="row" formArrayName="skills" *ngFor="let skills of skillsArr.controls;let i=index">
+                <div class="col-md-10">
+                    <div class="form-group" >
+                        <input type="text" [formControlName]="i" class="form-control"/>
+                    </div>
+                </div>
+                <div class="col-md-2 ml-0">
+                    <button 
+                    (click)="onRemove(i)"
+                    *ngIf="i>0"
+                    class="btn btn-sm btn-danger">Delete</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mt-0" >
+                    <button
+                    (click)="onAdd()"
+                    *ngIf="skillsArr.length<5 ; else limit" 
+                   [disabled]="skillsArr.invalid"
+                    class="btn btn-sm btn-info">Add </button>
+                </div>
+                <ng-template #limit>
+                    <p class="alert alert-info">
+                        you can only add upto 4 skills
+                    </p>
+                </ng-template>
+            </div>
+            <div class="row">
+                <div class="col-md-6"  formGroupName="current">
+                    <h4>Current Address</h4>
+                    <div class="form-group" >
+                        <label for="curr-country">Counrty</label>
+                       <select name="curr-country" id="curr-country" formControlName="country" class="form-control" >
+                        <option *ngFor="let country of countryArr"  [value]="country.Country" >{{country.Country}}</option>
+                       </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="curr-state">State</label>
+                        <input type="text" class="form-control" id="curr-state" formControlName="state">
+                    </div>
+                    <div class="form-group">
+                        <label for="curr-city">City</label>
+                        <input type="text" class="form-control" id="curr-city" formControlName="city">
+                    </div>
+                    <div class="form-group">
+                        <label for="curr-zipcode">Zipcode</label>
+                        <input type="text" class="form-control" id="curr-zipcode" formControlName="zipcode">
+                    </div>
+                </div>
+                <div class="col-md-6" formGroupName="permanent">
+                    <h4>Permanent Address</h4>
+                    <div class="form-group"  >
+                        <label for="per-country">Counrty</label>
+                       <select name="per-country" id="per-country" formControlName="country" class="form-control" >
+                        <option *ngFor="let country of countryArr"  [value]="country.Country" >{{country.Country}}</option>
+                       </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="per-state">State</label>
+                        <input type="text" class="form-control"id="per-state" formControlName="state">
+                    </div>
+                    <div class="form-group">
+                        <label for="per-city">City</label>
+                        <input type="text" class="form-control" id="per-city" formControlName="city">
+                    </div>
+                    <div class="form-group">
+                        <label for="per-zipcode">Zipcode</label>
+                        <input type="text" class="form-control" id="per-zipcode" formControlName="zipcode">
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label for="iAddsame">
+                            <input type="checkbox" id="iAddsame" formControlName="iAddsame">
+                            Permanent and Current Adress are same
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div formGroupName="dependent">
+                <h4>Dependent</h4>
+                <div *ngFor="let dep of dependentArr.controls;let i=index">
+                    <div class="row" [formGroupName]="i">
+                        <div class="col">
+                            <div class="form-group">
+                               
+                                <input type="text"  placeholder="fullname" formControlName="fullname" id="fullname" class="form-control">
+
+                            </div>
+                        </div>
+                         <div class="col">
+                            <div class="form-group">
+                                
+                               
+                                <select formControlName="relationship" id="relationship" class="form-control">
+                                    <option  *ngFor="let rel of relArr" [value]="rel">{{rel}}</option>
+                                </select>
+                                
+                            </div>
+                        </div>
+                         <div class="col">
+                            <div class="form-group">
+                               
+                                <select formControlName="citizenship" id="citizenship" class="form-control">
+                                    <option *ngFor="let citi of citiArr" [value]="citi.Country">{{citi.Country}}</option>
+                                </select>
+                                
+                            </div>
+                        </div>
+                         <div class="col">
+                            <div class="form-group">
+                               
+                                <select placeholder="istravelling" formControlName="istravelling" id="istravelling" class="form-control">
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                                
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <button 
+                                *ngIf="i>0"
+                                (click)="onRemoved(i)"
+                                type="button" class="btn btn-sm btn-danger">Delete</button>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                    
+                    
+                </div>
+                <div class="row">
+                        <div class="col-12">
+                            <button 
+                            *ngIf="dependentArr.length<4;else limitd"
+                            (click)="onAddDepend()"
+                            [disabled]="dependentArr.invalid"
+                            
+                            type="submit" class="btn btn-sm btn-info">
+                                Add Dependent
+                            </button>
+                            
+                             
+                        </div>
+                        <ng-template #limitd>
+                            You can only add upto 4 dependents
+                        </ng-template>
+                        
+                       
+                    </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">password</label>
+                <input type="password" formControlName="password" class="form-control">
+                <strong *ngIf="f['password'].touched && f['password']?.hasError('required') " class="text-danger">
+                  password is required field
+                </strong>
+                <strong *ngIf="f['password'].dirty && f['password']?.hasError('pattern') " class="text-danger">
+                    password is invalid (should contain atleast 1 uppercase,1spec char and 1 number)
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="confirmpass">ConfirmPassword</label>
+                <input type="text" formControlName="confirmpass" class="form-control">
+                 <strong *ngIf="f['confirmpass'].dirty && f['confirmpass']?.hasError('passmiss') " class="text-danger">
+                    {{f['confirmpass'].errors?.['passmiss']}}
+                </strong>
+            </div>
+
+            
+
+            
+        </form>
+
+        <div>
+            <button class="btn btn-sm btn-info btn-block">Register</button>
+        </div>
+      </div>
+    </div>
+</div>
